@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Forms: Challenge (Answers)</title>
+  <link rel="stylesheet" href="../../shared/lesson.css">
+  <script src="../../shared/lesson.js" defer></script>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../../index.html">All modules</a>
+    <a href="../../01-html-forms/1-learn.html">1. Learn</a>
+    <a href="2-practice.html">2. Practice</a>
+    <a href="3-challenge.html" aria-current="page">3. Challenge</a>
+  </nav>
+
+  <h1>Challenge answers: Summer camp sign-up</h1>
+  <p>One finished version of the form, including the extra challenge.</p>
+
+  <!-- This is one good solution. Different id, name and value words are fine,
+       as long as the rules and the checklist are met. -->
+
+  <!-- STEP 1 -->
+  <form>
+
+    <!-- STEP 2: About you -->
+    <fieldset>
+      <legend>About you</legend>
+      <p>
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" name="fullName" required>
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </p>
+      <p>
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone">
+      </p>
+      <p>
+        <label for="age">Age (10 to 16)</label>
+        <input type="number" id="age" name="age" min="10" max="16" required>
+      </p>
+    </fieldset>
+
+    <!-- STEP 3: Camp week. required works because the first option has an empty value. -->
+    <p>
+      <label for="week">Camp week</label>
+      <select id="week" name="week" required>
+        <option value="">Choose a week</option>
+        <option value="week1">Week 1</option>
+        <option value="week2">Week 2</option>
+        <option value="week3">Week 3</option>
+      </select>
+    </p>
+
+    <!-- STEP 4: T-shirt size. All three share the same name. -->
+    <fieldset>
+      <legend>T-shirt size</legend>
+      <input type="radio" id="small" name="shirtSize" value="small">
+      <label for="small">Small</label>
+      <input type="radio" id="medium" name="shirtSize" value="medium" checked>
+      <label for="medium">Medium</label>
+      <input type="radio" id="large" name="shirtSize" value="large">
+      <label for="large">Large</label>
+    </fieldset>
+
+    <!-- STEP 5: Activities -->
+    <fieldset>
+      <legend>Activities</legend>
+      <input type="checkbox" id="swimming" name="activities" value="swimming">
+      <label for="swimming">Swimming</label>
+      <input type="checkbox" id="football" name="activities" value="football">
+      <label for="football">Football</label>
+      <input type="checkbox" id="art" name="activities" value="art">
+      <label for="art">Art</label>
+      <input type="checkbox" id="coding" name="activities" value="coding">
+      <label for="coding">Coding</label>
+    </fieldset>
+
+    <!-- STEP 6: Anything else? -->
+    <p>
+      <label for="notes">Allergies or notes</label><br>
+      <textarea id="notes" name="notes" rows="5" cols="40" placeholder="e.g. allergic to peanuts"></textarea>
+    </p>
+
+    <!-- EXTRA CHALLENGE -->
+    <p>
+      <label for="camp-code">Camp code</label>
+      <input type="text" id="camp-code" name="campCode" pattern="[A-Z]{3}[0-9]{2}" title="3 capital letters and 2 numbers, like SUN24">
+    </p>
+    <p>
+      <input type="checkbox" id="parent-ok" name="parentOk" value="yes" required>
+      <label for="parent-ok">A parent has said yes</label>
+    </p>
+
+    <!-- STEP 7: Buttons -->
+    <button type="submit">Sign up</button>
+    <button type="reset">Start again</button>
+
+  </form>
+
+</body>
+</html>

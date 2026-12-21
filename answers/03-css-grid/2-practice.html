@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid: Practice (Answers)</title>
+  <link rel="stylesheet" href="../../shared/lesson.css">
+
+  <style>
+    /* ANSWER KEY: every change is marked with ANSWER. */
+
+
+    /* ===== EXERCISE 1: Three equal columns ===== */
+    .three {
+      display: grid; /* ANSWER */
+      grid-template-columns: 1fr 1fr 1fr; /* ANSWER */
+      gap: 12px;
+    }
+
+
+    /* ===== EXERCISE 2: Sidebar and content ===== */
+    .with-sidebar {
+      display: grid;
+      grid-template-columns: 150px 1fr; /* ANSWER */
+      gap: 12px;
+    }
+
+
+    /* ===== EXERCISE 3: A calendar week ===== */
+    .week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr); /* ANSWER */
+      gap: 4px; /* ANSWER */
+    }
+
+
+    /* ===== EXERCISE 4: Wide items ===== */
+    .news {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .news .headline {
+      grid-column: 1 / 5; /* ANSWER: 4 columns have 5 lines. 1 / -1 also works. */
+    }
+    .news .story {
+      grid-column: span 2; /* ANSWER */
+    }
+
+
+    /* ===== EXERCISE 5: Draw the page ===== */
+    .blog {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+      /* ANSWER: rows 2 and 3 */
+      grid-template-areas:
+        "top    top"
+        "posts  about"
+        "bottom bottom";
+    }
+    .blog-top    { grid-area: top; }
+    .blog-posts  { grid-area: posts; }
+    .blog-about  { grid-area: about; } /* ANSWER */
+    .blog-bottom { grid-area: bottom; } /* ANSWER */
+
+
+    /* ===== EXERCISE 6: Cards that fit any screen ===== */
+    .shop {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* ANSWER */
+      gap: 12px;
+    }
+
+
+    /* ===== EXERCISE 7: Find the bugs =====
+       ANSWER: both mistakes are fixed and explained below. */
+    .bugs {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* ANSWER 1: 50% + 50% + the gap was more than 100% */
+      grid-auto-rows: 80px; /* ANSWER 2: it said columns, but height is set on rows */
+      gap: 40px;
+      background: #ffd97a;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../../index.html">All modules</a>
+    <a href="../../03-css-grid/1-learn.html">1. Learn</a>
+    <a href="2-practice.html" aria-current="page">2. Practice</a>
+    <a href="3-challenge.html">3. Challenge</a>
+  </nav>
+
+  <h1>CSS Grid: Practice answers</h1>
+  <p>This is the finished version. Every change is marked with <code>ANSWER</code> in the code.</p>
+
+
+  <section class="example">
+    <h2>Exercise 1: Three equal columns</h2>
+    <div class="demo">
+      <div class="three">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> there are 2 rows of 3 boxes, and all the boxes are the same width.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 2: Sidebar and content</h2>
+    <div class="demo">
+      <div class="with-sidebar">
+        <div class="box">Sidebar</div>
+        <div class="box">Content</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the sidebar stays 150px wide when you resize the window, and only the content changes.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 3: A calendar week</h2>
+    <div class="demo">
+      <div class="week">
+        <div class="box">Mon</div>
+        <div class="box">Tue</div>
+        <div class="box">Wed</div>
+        <div class="box">Thu</div>
+        <div class="box">Fri</div>
+        <div class="box">Sat</div>
+        <div class="box">Sun</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> all 7 days are in one row with a small space between them.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 4: Wide items</h2>
+    <div class="demo">
+      <div class="news">
+        <div class="box headline">Big headline</div>
+        <div class="box story">Story 1</div>
+        <div class="box story">Story 2</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the headline fills the whole top row, and the two stories share the row below equally.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 5: Draw the page</h2>
+    <div class="demo">
+      <div class="blog">
+        <div class="box blog-top">Top</div>
+        <div class="box blog-posts">Posts</div>
+        <div class="box blog-about">About</div>
+        <div class="box blog-bottom">Bottom</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> Top and Bottom are full width, with Posts on the left and About on the right between them.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 6: Cards that fit any screen</h2>
+    <div class="demo">
+      <div class="shop">
+        <div class="box">Shoes</div>
+        <div class="box">Shirt</div>
+        <div class="box">Hat</div>
+        <div class="box">Socks</div>
+        <div class="box">Jacket</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the number of columns changes as you resize the window, and each card is at least 200px wide.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 7: Find the bugs</h2>
+    <div class="demo">
+      <div class="bugs">
+        <div class="box">Left</div>
+        <div class="box">Right</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> both boxes are inside the yellow area, the same width, and 80px tall.</p>
+  </section>
+
+  <p><a href="3-challenge.html">Next: build a page on your own</a></p>
+
+</body>
+</html>

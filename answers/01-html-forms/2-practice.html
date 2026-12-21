@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Forms: Practice (Answers)</title>
+  <link rel="stylesheet" href="../../shared/lesson.css">
+  <script src="../../shared/lesson.js" defer></script>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../../index.html">All modules</a>
+    <a href="../../01-html-forms/1-learn.html">1. Learn</a>
+    <a href="2-practice.html" aria-current="page">2. Practice</a>
+    <a href="3-challenge.html">3. Challenge</a>
+  </nav>
+
+  <h1>HTML Forms: Practice answers</h1>
+  <p>This is the finished version. Every change is marked with <code>ANSWER</code> in the code.</p>
+
+
+  <!-- ========== EXERCISE 1 ========== -->
+  <section class="example">
+    <h2>Exercise 1: Connect the label</h2>
+    <p>Connect the label to the input, and make sure the value is sent as <code>fullName</code>.</p>
+    <div class="demo">
+      <form>
+        <!-- ANSWER: for connects the label to the id. name is what the server sees. -->
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" name="fullName">
+
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <p class="done"><strong>Done when:</strong> clicking "Full name" puts the cursor in the field, and Send shows <code>fullName</code> with your text.</p>
+  </section>
+
+
+  <!-- ========== EXERCISE 2 ========== -->
+  <section class="example">
+    <h2>Exercise 2: Pick the right type</h2>
+    <p>Each field has the best type.</p>
+    <div class="demo">
+      <form>
+        <!-- ANSWER: email, password, number, date -->
+        <p>
+          <label for="user-email">Email</label>
+          <input type="email" id="user-email" name="email">
+        </p>
+        <p>
+          <label for="user-password">Password</label>
+          <input type="password" id="user-password" name="password">
+        </p>
+        <p>
+          <label for="guests">Number of guests</label>
+          <input type="number" id="guests" name="guests">
+        </p>
+        <p>
+          <label for="arrival">Arrival date</label>
+          <input type="date" id="arrival" name="arrival">
+        </p>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <p class="done"><strong>Done when:</strong> the password shows dots, the guests field accepts only numbers, the date opens a calendar, and the email must contain an @.</p>
+  </section>
+
+
+  <!-- ========== EXERCISE 3 ========== -->
+  <section class="example">
+    <h2>Exercise 3: Finish the dropdown</h2>
+    <p>The dropdown has two more choices.</p>
+    <div class="demo">
+      <form>
+        <label for="drink">Drink</label>
+        <select id="drink" name="drink">
+          <option value="tea">Tea</option>
+          <!-- ANSWER: value is sent, the text between the tags is shown -->
+          <option value="coffee">Coffee</option>
+          <option value="juice">Orange juice</option>
+        </select>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <p class="done"><strong>Done when:</strong> choosing "Orange juice" and pressing Send shows <code>drink = juice</code>.</p>
+  </section>
+
+
+  <!-- ========== EXERCISE 4 ========== -->
+  <section class="example">
+    <h2>Exercise 4: Fix the choices</h2>
+    <p>The radio buttons let you pick only one delivery option, and the checkbox group has a title.</p>
+    <div class="demo">
+      <form>
+        <fieldset>
+          <legend>Delivery</legend>
+          <!-- ANSWER: the same name makes radio buttons one group -->
+          <input type="radio" id="pickup" name="delivery" value="pickup">
+          <label for="pickup">I will pick it up</label>
+          <input type="radio" id="home" name="delivery" value="home">
+          <label for="home">Deliver to my home</label>
+        </fieldset>
+
+        <fieldset>
+          <!-- ANSWER: legend gives the group a title -->
+          <legend>Extras</legend>
+          <!-- ANSWER: checkbox lets people pick more than one -->
+          <input type="checkbox" id="gift" name="extras" value="gift">
+          <label for="gift">Gift wrap</label>
+          <input type="checkbox" id="card" name="extras" value="card">
+          <label for="card">Birthday card</label>
+        </fieldset>
+
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <p class="done"><strong>Done when:</strong> you can pick only one delivery option, you can tick both extras, and Send shows <code>delivery = home</code> or <code>delivery = pickup</code>.</p>
+  </section>
+
+
+  <!-- ========== EXERCISE 5 ========== -->
+  <section class="example">
+    <h2>Exercise 5: Add the rules</h2>
+    <p>The form now checks the username and the age.</p>
+    <div class="demo">
+      <form>
+        <p>
+          <!-- ANSWER: required and minlength. You need both, because minlength ignores an empty field. -->
+          <label for="new-username">Username</label>
+          <input type="text" id="new-username" name="username" required minlength="4">
+        </p>
+        <p>
+          <!-- ANSWER: min and max -->
+          <label for="teen-age">Age (13 to 19)</label>
+          <input type="number" id="teen-age" name="age" min="13" max="19">
+        </p>
+        <button type="submit">Join</button>
+      </form>
+    </div>
+    <p class="done"><strong>Done when:</strong> the browser stops you if the username is empty, if you type only <code>abc</code>, or if the age is 25.</p>
+  </section>
+
+
+  <!-- ========== EXERCISE 6 ========== -->
+  <section class="example">
+    <h2>Exercise 6: Find the bugs</h2>
+    <p>The 4 mistakes are fixed and explained in the comments.</p>
+    <div class="demo">
+      <form>
+        <p>
+          <!-- ANSWER 1: the id was "subjects", but the label's for was "subject" -->
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject">
+        </p>
+        <p>
+          <!-- ANSWER 2: this field had a placeholder but no label -->
+          <label for="order-number">Order number</label>
+          <input type="text" id="order-number" name="orderNumber">
+        </p>
+        <p>
+          <!-- ANSWER 3: the textarea had no name, so it was never sent -->
+          <label for="question">Question</label><br>
+          <textarea id="question" name="question" rows="4" cols="40"></textarea>
+        </p>
+        <!-- ANSWER 4: without a type, a button in a form is a submit button -->
+        <button type="button">Show help</button>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <p class="done"><strong>Done when:</strong> all three fields have a working label, all three are sent, and "Show help" does not send the form.</p>
+  </section>
+
+  <p><a href="3-challenge.html">Next: build a form on your own</a></p>
+
+</body>
+</html>
