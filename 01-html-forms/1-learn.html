@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Forms: Learn</title>
+  <link rel="stylesheet" href="../shared/lesson.css">
+  <script src="../shared/lesson.js" defer></script>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../index.html">All modules</a>
+    <a href="1-learn.html" aria-current="page">1. Learn</a>
+    <a href="2-practice.html">2. Practice</a>
+    <a href="3-challenge.html">3. Challenge</a>
+  </nav>
+
+  <h1>HTML Forms</h1>
+  <p>Forms are how a website collects information: logging in, searching, ordering a pizza. Every example below shows the code first and the live result under it.</p>
+  <p>Fill in the examples and press their buttons. On this page, a green box shows what would be sent to the server.</p>
+
+
+  <!-- ========== 1. YOUR FIRST FORM ========== -->
+  <section class="example">
+    <h2>1. Your first form</h2>
+    <pre data-code-from="first-form"></pre>
+    <div class="demo" id="first-form">
+      <form>
+        <label for="first-name">First name</label>
+        <input type="text" id="first-name" name="firstName">
+
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <ul>
+      <li><code>&lt;form&gt;</code> wraps all the fields that belong together.</li>
+      <li><code>&lt;label&gt;</code> is the text that tells people what to type.</li>
+      <li><code>&lt;input&gt;</code> is the field. It has no closing tag.</li>
+      <li><code>&lt;button type="submit"&gt;</code> sends the form.</li>
+    </ul>
+    <p>On a real website the form also says where to send the data and how:</p>
+    <pre>&lt;form action="/signup" method="post"&gt;</pre>
+    <p><code>method="get"</code> puts the data in the page address, which suits a search. <code>method="post"</code> keeps it out of the address, so use it for passwords and anything that saves data.</p>
+  </section>
+
+
+  <!-- ========== 2. FOR, ID AND NAME ========== -->
+  <section class="example">
+    <h2>2. for, id and name</h2>
+    <p>These three attributes confuse almost everyone at first. Each has its own job:</p>
+    <table>
+      <tr><th>Attribute</th><th>Goes on</th><th>Job</th></tr>
+      <tr><td><code>id</code></td><td>the input</td><td>A unique name for this element on the page</td></tr>
+      <tr><td><code>for</code></td><td>the label</td><td>Connects the label to the input with the same <code>id</code></td></tr>
+      <tr><td><code>name</code></td><td>the input</td><td>The name the server sees next to the value</td></tr>
+    </table>
+    <pre data-code-from="label-form"></pre>
+    <div class="demo" id="label-form">
+      <form>
+        <label for="city">City (click this text)</label>
+        <input type="text" id="city" name="city">
+
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <p>Because <code>for</code> and <code>id</code> match, clicking the label puts the cursor in the field. Screen readers also read the label out loud when someone reaches the field.</p>
+    <p class="gotcha"><strong>Gotcha:</strong> a field without a <code>name</code> is never sent. The form looks fine and gives no error, but the value is lost.</p>
+    <pre data-code-from="no-name"></pre>
+    <div class="demo" id="no-name">
+      <form>
+        <label for="lost">Type something, then send</label>
+        <input type="text" id="lost">
+
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ========== 3. INPUT TYPES ========== -->
+  <section class="example">
+    <h2>3. Input types</h2>
+    <p>Change the <code>type</code> and the browser gives you a different field. On a phone it can also show a better keyboard.</p>
+    <pre data-code-from="types"></pre>
+    <div class="demo" id="types">
+      <form>
+        <p>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+        </p>
+        <p>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password">
+        </p>
+        <p>
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age">
+        </p>
+        <p>
+          <label for="birthday">Birthday</label>
+          <input type="date" id="birthday" name="birthday">
+        </p>
+        <p>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone">
+        </p>
+        <p>
+          <label for="photo">Photo</label>
+          <input type="file" id="photo" name="photo">
+        </p>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <p>Try typing <code>hello</code> in the email field and pressing Send. The browser stops you because it is not an email address.</p>
+    <p class="gotcha"><strong>Gotcha:</strong> use <code>type="tel"</code> for phone numbers, not <code>type="number"</code>. A number field drops the 0 at the start when it is read as a number, and does not accept spaces. Use <code>number</code> only for things you can count.</p>
+  </section>
+
+
+  <!-- ========== 4. TEXTAREA AND SELECT ========== -->
+  <section class="example">
+    <h2>4. Long text and dropdowns</h2>
+    <pre data-code-from="textarea-select"></pre>
+    <div class="demo" id="textarea-select">
+      <form>
+        <p>
+          <label for="message">Message</label><br>
+          <textarea id="message" name="message" rows="4" cols="40"></textarea>
+        </p>
+        <p>
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option value="">Choose one</option>
+            <option value="pk">Pakistan</option>
+            <option value="tr">Turkey</option>
+            <option value="uk">United Kingdom</option>
+          </select>
+        </p>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <ul>
+      <li><code>&lt;textarea&gt;</code> is for text with more than one line. <code>rows</code> sets how tall it is.</li>
+      <li><code>&lt;select&gt;</code> is the dropdown and each <code>&lt;option&gt;</code> is one choice.</li>
+      <li>The person sees the text between the option tags. The server gets the <code>value</code>.</li>
+    </ul>
+    <p class="gotcha"><strong>Gotcha:</strong> unlike <code>&lt;input&gt;</code>, a <code>&lt;textarea&gt;</code> needs a closing tag. If you forget it, the rest of your page ends up inside the text box.</p>
+  </section>
+
+
+  <!-- ========== 5. RADIO AND CHECKBOX ========== -->
+  <section class="example">
+    <h2>5. Radio buttons and checkboxes</h2>
+    <p>Use <strong>radio buttons</strong> to pick one. Use <strong>checkboxes</strong> to pick as many as you like.</p>
+    <pre data-code-from="choices"></pre>
+    <div class="demo" id="choices">
+      <form>
+        <fieldset>
+          <legend>Pizza size (pick one)</legend>
+          <input type="radio" id="small" name="size" value="small" checked>
+          <label for="small">Small</label>
+          <input type="radio" id="large" name="size" value="large">
+          <label for="large">Large</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Toppings (pick any)</legend>
+          <input type="checkbox" id="cheese" name="toppings" value="cheese">
+          <label for="cheese">Extra cheese</label>
+          <input type="checkbox" id="olives" name="toppings" value="olives">
+          <label for="olives">Olives</label>
+        </fieldset>
+
+        <button type="submit">Order</button>
+      </form>
+    </div>
+    <ul>
+      <li>Radio buttons with the <strong>same <code>name</code></strong> form one group, so choosing one unselects the other.</li>
+      <li>Each choice has its own <code>value</code>. That is what the server receives.</li>
+      <li><code>checked</code> selects a choice when the page opens.</li>
+      <li><code>&lt;fieldset&gt;</code> groups related fields and <code>&lt;legend&gt;</code> gives the group a title.</li>
+    </ul>
+    <p class="gotcha"><strong>Gotcha:</strong> if radio buttons have different names, people can select all of them at once. Try it here:</p>
+    <pre data-code-from="bad-radio"></pre>
+    <div class="demo" id="bad-radio">
+      <form>
+        <input type="radio" id="yes" name="yes" value="yes">
+        <label for="yes">Yes</label>
+        <input type="radio" id="no" name="no" value="no">
+        <label for="no">No</label>
+      </form>
+    </div>
+    <p class="gotcha"><strong>Gotcha:</strong> a checkbox that is not ticked sends nothing at all. A ticked checkbox with no <code>value</code> sends the word <code>on</code>.</p>
+  </section>
+
+
+  <!-- ========== 6. VALIDATION ========== -->
+  <section class="example">
+    <h2>6. Checking the answers</h2>
+    <p>The browser can check a form before it is sent. This is called <strong>validation</strong>, and you only need to add attributes.</p>
+    <pre data-code-from="validation"></pre>
+    <div class="demo" id="validation">
+      <form>
+        <p>
+          <label for="username">Username (at least 3 letters)</label>
+          <input type="text" id="username" name="username" required minlength="3" maxlength="12">
+        </p>
+        <p>
+          <label for="tickets">Tickets (1 to 5)</label>
+          <input type="number" id="tickets" name="tickets" required min="1" max="5">
+        </p>
+        <p>
+          <label for="code">Class code (2 capital letters, then 3 numbers)</label>
+          <input type="text" id="code" name="code" pattern="[A-Z]{2}[0-9]{3}" title="For example: AB123">
+        </p>
+        <button type="submit">Book</button>
+      </form>
+    </div>
+    <table>
+      <tr><th>Attribute</th><th>What it checks</th></tr>
+      <tr><td><code>required</code></td><td>The field cannot be empty</td></tr>
+      <tr><td><code>minlength</code>, <code>maxlength</code></td><td>How many characters</td></tr>
+      <tr><td><code>min</code>, <code>max</code></td><td>The smallest and largest number or date</td></tr>
+      <tr><td><code>pattern</code></td><td>The text must match a pattern. Use <code>title</code> to explain it.</td></tr>
+    </table>
+    <p class="gotcha"><strong>Gotcha:</strong> <code>pattern</code>, <code>min</code> and <code>minlength</code> ignore an empty field. In the form above you can leave the class code empty. Add <code>required</code> if it must be filled in.</p>
+    <p class="gotcha"><strong>Gotcha:</strong> browser checks help honest people fix mistakes, but anyone can switch them off. A real server must check the data again.</p>
+  </section>
+
+
+  <!-- ========== 7. PLACEHOLDER, VALUE, DISABLED ========== -->
+  <section class="example">
+    <h2>7. Placeholder, value, readonly and disabled</h2>
+    <pre data-code-from="extras"></pre>
+    <div class="demo" id="extras">
+      <form>
+        <p>
+          <label for="nickname">Nickname</label>
+          <input type="text" id="nickname" name="nickname" placeholder="e.g. Sam">
+        </p>
+        <p>
+          <label for="language">Language</label>
+          <input type="text" id="language" name="language" value="English">
+        </p>
+        <p>
+          <label for="course">Course</label>
+          <input type="text" id="course" name="course" value="Frontend" readonly>
+        </p>
+        <p>
+          <label for="coupon">Coupon</label>
+          <input type="text" id="coupon" name="coupon" value="SAVE10" disabled>
+        </p>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <ul>
+      <li><code>placeholder</code> is a grey hint. It is not a real value.</li>
+      <li><code>value</code> is real text that is already filled in.</li>
+      <li><code>readonly</code> cannot be edited, but it is still sent.</li>
+      <li><code>disabled</code> cannot be edited and is <strong>not</strong> sent. Press Send and check.</li>
+    </ul>
+    <p class="gotcha"><strong>Gotcha:</strong> a placeholder does not replace a label. It disappears as soon as you start typing, so people forget what the field was for.</p>
+  </section>
+
+
+  <!-- ========== 8. BUTTONS ========== -->
+  <section class="example">
+    <h2>8. Three kinds of button</h2>
+    <pre data-code-from="buttons"></pre>
+    <div class="demo" id="buttons">
+      <form>
+        <label for="note">Note</label>
+        <input type="text" id="note" name="note">
+
+        <button type="submit">Send</button>
+        <button type="reset">Clear</button>
+        <button type="button">Do nothing</button>
+      </form>
+    </div>
+    <ul>
+      <li><code>submit</code> checks the form and sends it.</li>
+      <li><code>reset</code> puts every field back to how it started.</li>
+      <li><code>button</code> does nothing until you add JavaScript.</li>
+    </ul>
+    <p class="gotcha"><strong>Gotcha:</strong> a <code>&lt;button&gt;</code> inside a form with no <code>type</code> is a submit button. Always write the type so a "Show password" button does not send the form by accident.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Checklist for every form</h2>
+    <ul>
+      <li>Does every field have a label with a matching <code>for</code> and <code>id</code>?</li>
+      <li>Does every field have a <code>name</code>?</li>
+      <li>Is each input using the best <code>type</code>?</li>
+      <li>Do radio buttons in one group share the same <code>name</code>?</li>
+      <li>Does every button have a <code>type</code>?</li>
+    </ul>
+    <p><a href="2-practice.html">Next: practice what you learned</a></p>
+  </section>
+
+</body>
+</html>
