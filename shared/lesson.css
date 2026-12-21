@@ -1,0 +1,56 @@
+/* Styling for the lesson pages themselves (headings, code blocks, demo frames).
+   Students do not need to read or change this file. */
+
+body {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #1c2733;
+  background: #fbfcfd;
+}
+
+h1 { font-size: 34px; line-height: 1.2; margin: 8px 0 12px; }
+
+.steps a { margin-right: 18px; }
+.steps a[aria-current] { color: inherit; font-weight: 600; text-decoration: none; }
+
+.example { margin-top: 48px; padding-top: 20px; border-top: 1px solid #d5dde5; }
+.example > h2 { font-size: 24px; line-height: 1.3; margin: 0 0 8px; }
+.example > h3 { font-size: 18px; margin: 28px 0 4px; }
+.example li { margin-bottom: 6px; }
+
+code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #e9eef3; padding: 1px 5px; border-radius: 4px; }
+
+pre {
+  margin: 14px 0;
+  padding: 16px;
+  overflow-x: auto;
+  font: 15px/1.55 Consolas, Menlo, monospace;
+  color: #e6edf3;
+  background: #1c2733;
+  border-radius: 6px;
+}
+
+/* The dashed frame around every live result */
+.demo { overflow-x: auto; margin: 14px 0; padding: 16px; background: #fff; border: 2px dashed #a9b8c6; border-radius: 6px; }
+
+/* Coloured boxes used as example items in the CSS lessons */
+.box { padding: 12px 16px; color: #fff; background: #2563a8; border-radius: 4px; }
+.box:nth-child(3n + 2) { background: #a63d57; }
+.box:nth-child(3n) { background: #2c7a56; }
+
+.gotcha, .done { padding: 12px 16px; border-radius: 6px; }
+.gotcha { background: #fff0d6; }
+.done { background: #e0f2e7; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 14px 0; }
+.controls label { display: grid; font-size: 15px; }
+.controls select { font: inherit; padding: 4px; }
+
+.result { margin: 14px 0; padding: 12px 16px; white-space: pre-wrap; background: #e0f2e7; border-radius: 6px; }
+
+table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+th, td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #d5dde5; }
