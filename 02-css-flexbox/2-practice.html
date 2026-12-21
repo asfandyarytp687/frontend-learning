@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout and Flexbox: Practice</title>
+  <link rel="stylesheet" href="../shared/lesson.css">
+
+  <style>
+    /* HOW IT WORKS
+       - Replace every ____ with the right code.
+       - Where you see TODO, write the missing lines.
+       - Change only the CSS in this style block. The HTML is already correct.
+       - Save and refresh the browser to check. */
+
+
+    /* ===== EXERCISE 1: Put the boxes in a row ===== */
+    .row {
+      display: ____;
+      ____: 20px; /* the space between the boxes */
+    }
+
+
+    /* ===== EXERCISE 2: Center the message ===== */
+    .banner {
+      height: 160px;
+      background: #dfe8f1;
+      display: flex;
+      justify-content: ____;
+      ____: center;
+    }
+
+
+    /* ===== EXERCISE 3: Build a header ===== */
+    .header {
+      display: flex;
+      align-items: center;
+      /* TODO: add 1 line. Put the logo on the far left and the menu on the far right. */
+
+    }
+    .menu {
+      /* TODO: add 2 lines. Put the links in a row with 12px between them. */
+
+    }
+
+
+    /* ===== EXERCISE 4: Buttons in a column ===== */
+    .button-list {
+      display: flex;
+      flex-direction: ____;
+      gap: 8px;
+      /* TODO: add 1 line. Move the buttons to the right side.
+         Remember: in a column, the two directions swap. */
+
+    }
+
+
+    /* ===== EXERCISE 5: Let the products wrap ===== */
+    .products {
+      display: flex;
+      gap: 12px;
+      /* TODO: add 1 line so the boxes keep their width and move to a new line */
+
+    }
+    .products .box {
+      box-sizing: ____; /* the padding should fit inside the 220px */
+      width: 220px;
+    }
+
+
+    /* ===== EXERCISE 6: A chat message ===== */
+    .message {
+      display: flex;
+      gap: 12px;
+    }
+    .message .photo {
+      width: 70px;
+      height: 70px;
+      background: #a63d57;
+      /* TODO: add 1 line so the photo is never squashed */
+
+    }
+    .message .text {
+      /* TODO: add 1 line so the text fills the space that is left */
+
+      margin: 0;
+      background: #dfe8f1;
+    }
+
+
+    /* ===== EXERCISE 7: Find the bug =====
+       The boxes should be in a row, but they are stacked.
+       The code is on the wrong element. Look at the HTML and fix the selector. */
+    .team .box {
+      display: flex;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../index.html">All modules</a>
+    <a href="1-learn.html">1. Learn</a>
+    <a href="2-practice.html" aria-current="page">2. Practice</a>
+    <a href="3-challenge.html">3. Challenge</a>
+  </nav>
+
+  <h1>Layout and Flexbox: Practice</h1>
+  <p>Open this file in your code editor. The CSS at the top is almost finished, but some parts are missing. Fill in the <code>____</code> blanks and the <code>TODO</code> comments, then save and refresh.</p>
+
+
+  <section class="example">
+    <h2>Exercise 1: Put the boxes in a row</h2>
+    <div class="demo">
+      <div class="row">
+        <div class="box">One</div>
+        <div class="box">Two</div>
+        <div class="box">Three</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the boxes are side by side with 20px between them.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 2: Center the message</h2>
+    <div class="demo">
+      <div class="banner">
+        <div class="box">Welcome!</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the message is in the exact middle of the light blue area, both left to right and top to bottom.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 3: Build a header</h2>
+    <div class="demo">
+      <div class="header">
+        <div class="box">Logo</div>
+        <div class="menu">
+          <div class="box">Home</div>
+          <div class="box">About</div>
+          <div class="box">Contact</div>
+        </div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the logo is on the left, and the three links are in a row on the right.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 4: Buttons in a column</h2>
+    <div class="demo">
+      <div class="button-list">
+        <div class="box">Save</div>
+        <div class="box">Save and close</div>
+        <div class="box">Cancel</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the buttons are stacked on the right side, and each is only as wide as its text.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 5: Let the products wrap</h2>
+    <div class="demo">
+      <div class="products">
+        <div class="box">Shoes</div>
+        <div class="box">Shirt</div>
+        <div class="box">Hat</div>
+        <div class="box">Socks</div>
+        <div class="box">Jacket</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> every box is 220px wide, and the ones that do not fit move to the next line.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 6: A chat message</h2>
+    <div class="demo">
+      <div class="message">
+        <div class="photo"></div>
+        <p class="text">Hi! Did you finish the Flexbox homework? I was stuck on the header for a long time, and then I noticed that I had put display: flex on the wrong element. It is always the parent!</p>
+      </div>
+      <br>
+      <div class="message">
+        <div class="photo"></div>
+        <p class="text">Yes!</p>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> both photos are perfect squares, and both light blue areas reach the right edge, even for the short message.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 7: Find the bug</h2>
+    <div class="demo">
+      <div class="team">
+        <div class="box">Ali</div>
+        <div class="box">Sara</div>
+        <div class="box">Omar</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the three names are side by side with space between them.</p>
+  </section>
+
+  <p><a href="3-challenge.html">Next: build a page on your own</a></p>
+
+</body>
+</html>

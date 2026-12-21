@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout and Flexbox: Challenge</title>
+
+  <style>
+    /* CHALLENGE: a coffee shop page
+
+       The HTML and the colours are finished. Your job is the layout.
+       - Write CSS only, in the empty rules below each step.
+       - Use Flexbox for every step.
+       - Save and refresh the browser after each step. */
+
+
+    /* Colours and text. You do not need to change this part. */
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.5; color: #2b211c; }
+    a { color: inherit; }
+    .site-header { padding: 16px 24px; background: #f3e3cf; }
+    .logo { font-size: 22px; font-weight: bold; }
+    .hero { background: #5b3a29; color: #fff; text-align: center; }
+    .menu { padding: 24px; }
+    .item { padding: 16px; background: #f7f1ea; border: 2px solid #d9c3a9; }
+    .review { padding: 24px; }
+    .review-photo { background: #c98b4b; }
+    .site-footer { padding: 16px 24px; background: #2b211c; color: #fff; }
+
+
+    /* STEP 1: Box sizing
+       Make padding and border fit inside the width of every element.
+       Hint: use the * selector. */
+
+
+    /* STEP 2: Header
+       - Put the logo, the links and the "Order now" link in one row.
+       - Leave 20px between them.
+       - Line them up in the middle from top to bottom.
+       - Push "Order now" to the far right. The other links stay near the logo. */
+    .site-header {
+
+    }
+    .order-link {
+
+    }
+
+
+    /* STEP 3: Hero
+       - Make it at least 300px tall.
+       - Stack the title and the text in a column.
+       - Put them in the exact middle. */
+    .hero {
+
+    }
+
+
+    /* STEP 4: Menu
+       - Put the items in a row with 16px between them.
+       - Items that do not fit move to the next line.
+       - Each item is 240px wide. */
+    .menu {
+
+    }
+    .item {
+
+    }
+
+
+    /* STEP 5: Price at the bottom
+       Inside each item, the price should be at the bottom, even when the text is short.
+       - Make each item a flex container that goes from top to bottom.
+         (Add this to your .item rule in step 4.)
+       - Push the price down with an auto margin. Which side needs it? */
+    .price {
+
+    }
+
+
+    /* STEP 6: Review
+       - Put the photo next to the text with 16px between them.
+       - Make the photo 90px wide and 90px tall. It must never be squashed.
+       - The text fills the rest of the space. */
+    .review {
+
+    }
+    .review-photo {
+
+    }
+    .review-text {
+
+    }
+
+
+    /* STEP 7: Footer
+       - Put the first text on the far left and the second on the far right.
+       - On a small screen they should wrap and not squeeze. */
+    .site-footer {
+
+    }
+
+
+    /* CHECK YOUR WORK
+       [ ] "Order now" is on the far right of the header.
+       [ ] The hero text is in the exact middle.
+       [ ] The prices in one row are all at the same height.
+       [ ] The review photo is a perfect square.
+       [ ] The page has no sideways scroll bar when you make the window 400px wide.
+           (If the header is too wide, which property lets its items move to a new line?)
+
+       EXTRA CHALLENGE
+       - Let the menu items grow to fill each row. What happens to the last row? */
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">Bean There</div>
+    <a href="#menu">Menu</a>
+    <a href="#review">Reviews</a>
+    <a href="#menu" class="order-link">Order now</a>
+  </header>
+
+  <section class="hero">
+    <h1>Good coffee, good morning</h1>
+    <p>Fresh every day from 7:00</p>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="item">
+      <h3>Espresso</h3>
+      <p>Small and strong.</p>
+      <strong class="price">$2.00</strong>
+    </div>
+    <div class="item">
+      <h3>Cappuccino</h3>
+      <p>Espresso with hot milk and a thick layer of soft foam on top.</p>
+      <strong class="price">$3.50</strong>
+    </div>
+    <div class="item">
+      <h3>Iced latte</h3>
+      <p>Cold milk, ice and espresso. Add vanilla or caramel if you like it sweet.</p>
+      <strong class="price">$4.00</strong>
+    </div>
+    <div class="item">
+      <h3>Hot chocolate</h3>
+      <p>No coffee at all.</p>
+      <strong class="price">$3.00</strong>
+    </div>
+  </section>
+
+  <section class="review" id="review">
+    <div class="review-photo"></div>
+    <p class="review-text">"I come here every morning before class. The cappuccino is great, the staff remember my name, and there is always a free table near the window where I can finish my homework."</p>
+  </section>
+
+  <footer class="site-footer">
+    <span>Bean There Coffee</span>
+    <span>Open every day, 7:00 to 18:00</span>
+  </footer>
+
+</body>
+</html>

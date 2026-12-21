@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout and Flexbox: Learn</title>
+  <link rel="stylesheet" href="../shared/lesson.css">
+  <script src="../shared/lesson.js" defer></script>
+
+  <!-- The CSS for each example is in its own style block, in the same order as the page. -->
+
+  <style id="css-display">
+    .display-demo span {
+      background: #ffd97a;
+      width: 150px;
+      height: 50px;
+    }
+    .display-demo .as-block { display: block; }
+    .display-demo .as-inline { display: inline; }
+    .display-demo .as-inline-block { display: inline-block; }
+  </style>
+
+  <style id="css-box-sizing">
+    .card-a {
+      width: 200px;
+      padding: 20px;
+      border: 5px solid #1c2733;
+    }
+
+    .card-b {
+      box-sizing: border-box;
+      width: 200px;
+      padding: 20px;
+      border: 5px solid #1c2733;
+    }
+  </style>
+
+  <style id="css-first-flex">
+    .first-flex {
+      display: flex;
+    }
+  </style>
+
+  <style id="css-gap">
+    .gap-row {
+      display: flex;
+      gap: 16px;
+    }
+  </style>
+
+  <style id="css-column">
+    .column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+
+  <style id="css-center">
+    .hero {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 180px;
+      background: #dfe8f1;
+    }
+  </style>
+
+  <style id="css-wrap">
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tags .box {
+      width: 180px;
+    }
+  </style>
+
+  <style id="css-grow">
+    .search {
+      display: flex;
+      gap: 10px;
+    }
+    .search .wide {
+      flex: 1;
+    }
+  </style>
+
+  <style id="css-nav">
+    .navbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .navbar .login {
+      margin-left: auto;
+    }
+  </style>
+
+  <style id="css-children">
+    .outer {
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+
+  <style id="css-squash">
+    .comment {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      background: #2563a8;
+    }
+    .avatar.fixed {
+      flex-shrink: 0;
+    }
+  </style>
+
+  <style id="css-overflow">
+    .file {
+      display: flex;
+      gap: 12px;
+      width: 300px;
+      margin-bottom: 16px;
+      background: #dfe8f1;
+    }
+    .file .name {
+      flex: 1;
+      overflow-wrap: break-word;
+    }
+    .file .name.fixed {
+      min-width: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../index.html">All modules</a>
+    <a href="1-learn.html" aria-current="page">1. Learn</a>
+    <a href="2-practice.html">2. Practice</a>
+    <a href="3-challenge.html">3. Challenge</a>
+  </nav>
+
+  <h1>Layout and Flexbox</h1>
+  <p>Layout means deciding where things go on the page. First you will see how the browser places things by itself. Then you will use Flexbox to put them where you want.</p>
+  <p>The coloured boxes in the examples use a class called <code>box</code>. It only adds colour and padding, so you can ignore it.</p>
+
+
+  <!-- ========== 1. NORMAL FLOW ========== -->
+  <section class="example">
+    <h2>1. How the browser places things</h2>
+    <p>Without any layout CSS, every element follows its <code>display</code> value:</p>
+    <table>
+      <tr><th>Value</th><th>New line?</th><th>Can you set width and height?</th><th>Examples</th></tr>
+      <tr><td><code>block</code></td><td>Yes</td><td>Yes</td><td><code>div</code>, <code>p</code>, <code>h1</code></td></tr>
+      <tr><td><code>inline</code></td><td>No</td><td>No, they are ignored</td><td><code>span</code>, <code>a</code>, <code>strong</code></td></tr>
+      <tr><td><code>inline-block</code></td><td>No</td><td>Yes</td><td><code>button</code></td></tr>
+    </table>
+    <pre data-code-from="css-display"></pre>
+    <pre data-code-from="display"></pre>
+    <div class="demo" id="display">
+      <div class="display-demo">
+        <span class="as-block">block</span>
+        <span class="as-inline">inline</span>
+        <span class="as-inline">inline</span>
+        <span class="as-inline-block">inline-block</span>
+        <span class="as-inline-block">inline-block</span>
+      </div>
+    </div>
+    <p class="gotcha"><strong>Gotcha:</strong> all five have <code>width: 150px</code> and <code>height: 50px</code>, but the inline ones ignore it. If your width does nothing on a link or a span, this is why.</p>
+  </section>
+
+
+  <!-- ========== 2. BOX SIZING ========== -->
+  <section class="example">
+    <h2>2. Why is my box too wide?</h2>
+    <p>Both cards say <code>width: 200px</code>. Only one of them is really 200px wide.</p>
+    <pre data-code-from="css-box-sizing"></pre>
+    <pre data-code-from="box-sizing"></pre>
+    <div class="demo" id="box-sizing">
+      <div class="card-a">Card A: 250px wide</div>
+      <br>
+      <div class="card-b">Card B: 200px wide</div>
+    </div>
+    <p>By default, padding and border are added <strong>on top of</strong> the width: 200 + 20 + 20 + 5 + 5 = 250px. With <code>box-sizing: border-box</code>, they fit <strong>inside</strong> the width.</p>
+    <p>Most developers put this at the top of every project, so widths always mean what they say:</p>
+    <pre>* {
+  box-sizing: border-box;
+}</pre>
+  </section>
+
+
+  <!-- ========== 3. DISPLAY FLEX ========== -->
+  <section class="example">
+    <h2>3. Turn on Flexbox</h2>
+    <p>Divs normally stack on top of each other. Put <code>display: flex</code> on their <strong>parent</strong> and they line up in a row.</p>
+    <pre data-code-from="css-first-flex"></pre>
+    <pre data-code-from="first-flex"></pre>
+    <div class="demo" id="first-flex">
+      <div class="first-flex">
+        <div class="box">One</div>
+        <div class="box">Two</div>
+        <div class="box">Three</div>
+      </div>
+    </div>
+    <ul>
+      <li>The parent is called the <strong>flex container</strong>.</li>
+      <li>Its direct children are called <strong>flex items</strong>.</li>
+    </ul>
+    <p class="gotcha"><strong>Gotcha:</strong> <code>display: flex</code> goes on the parent, not on the boxes you want to move. This is the most common Flexbox mistake.</p>
+  </section>
+
+
+  <!-- ========== 4. GAP ========== -->
+  <section class="example">
+    <h2>4. Space between items: gap</h2>
+    <pre data-code-from="css-gap"></pre>
+    <div class="demo">
+      <div class="gap-row">
+        <div class="box">One</div>
+        <div class="box">Two</div>
+        <div class="box">Three</div>
+      </div>
+    </div>
+    <p><code>gap</code> adds space only <strong>between</strong> items, never on the outside edges. It is easier than giving every item a margin and removing it from the last one.</p>
+  </section>
+
+
+  <!-- ========== 5. PLAYGROUND ========== -->
+  <section class="example">
+    <h2>5. Moving items: justify-content and align-items</h2>
+    <p>A flex container has two directions:</p>
+    <ul>
+      <li>The <strong>main axis</strong> is the direction the items go. In a row, that is left to right. <code>justify-content</code> moves items along it.</li>
+      <li>The <strong>cross axis</strong> is the other direction. In a row, that is top to bottom. <code>align-items</code> moves items along it.</li>
+    </ul>
+    <p>Change the values and watch what happens:</p>
+    <div class="controls">
+      <label>flex-direction
+        <select data-target="playground" data-prop="flex-direction">
+          <option>row</option>
+          <option>row-reverse</option>
+          <option>column</option>
+          <option>column-reverse</option>
+        </select>
+      </label>
+      <label>justify-content
+        <select data-target="playground" data-prop="justify-content">
+          <option>flex-start</option>
+          <option>center</option>
+          <option>flex-end</option>
+          <option>space-between</option>
+          <option>space-around</option>
+          <option>space-evenly</option>
+        </select>
+      </label>
+      <label>align-items
+        <select data-target="playground" data-prop="align-items">
+          <option>stretch</option>
+          <option>flex-start</option>
+          <option>center</option>
+          <option>flex-end</option>
+        </select>
+      </label>
+    </div>
+    <pre id="playground-code"></pre>
+    <div class="demo" id="playground" style="display: flex; height: 260px;">
+      <div class="box">One</div>
+      <div class="box">Two</div>
+      <div class="box">Three</div>
+    </div>
+    <p>Try these:</p>
+    <ol>
+      <li>Put all the boxes in the exact middle.</li>
+      <li>Put one box at each end and one in the middle.</li>
+      <li>Change <code>flex-direction</code> to <code>column</code>. Now which property moves the boxes left and right?</li>
+    </ol>
+  </section>
+
+
+  <!-- ========== 6. COLUMN ========== -->
+  <section class="example">
+    <h2>6. In a column, the two swap</h2>
+    <pre data-code-from="css-column"></pre>
+    <div class="demo">
+      <div class="column">
+        <div class="box">One</div>
+        <div class="box">Two</div>
+        <div class="box">Three</div>
+      </div>
+    </div>
+    <p>With <code>flex-direction: column</code>, the main axis goes from top to bottom. So <code>align-items</code> now moves items left and right, and <code>justify-content</code> moves them up and down.</p>
+    <p class="gotcha"><strong>Gotcha:</strong> if <code>justify-content</code> seems to do nothing in a column, the container has no extra height. There is no empty space to move the items into. Give it a <code>height</code> or <code>min-height</code>.</p>
+  </section>
+
+
+  <!-- ========== 7. CENTERING ========== -->
+  <section class="example">
+    <h2>7. Put something in the exact center</h2>
+    <pre data-code-from="css-center"></pre>
+    <pre data-code-from="center"></pre>
+    <div class="demo" id="center">
+      <div class="hero">
+        <div class="box">I am in the middle</div>
+      </div>
+    </div>
+    <p>You will use these three lines all the time: <code>display: flex</code>, <code>justify-content: center</code> and <code>align-items: center</code>. The <code>height</code> matters too. Without it, the container is only as tall as the box, so there is nothing to center in.</p>
+  </section>
+
+
+  <!-- ========== 8. WRAP ========== -->
+  <section class="example">
+    <h2>8. When items do not fit: flex-wrap</h2>
+    <pre data-code-from="css-wrap"></pre>
+    <div class="demo">
+      <div class="tags">
+        <div class="box">HTML</div>
+        <div class="box">CSS</div>
+        <div class="box">JavaScript</div>
+        <div class="box">Flexbox</div>
+        <div class="box">Grid</div>
+        <div class="box">Forms</div>
+      </div>
+    </div>
+    <p>With <code>flex-wrap: wrap</code>, items that do not fit move to the next line. Make the browser window narrower to see it.</p>
+    <p class="gotcha"><strong>Gotcha:</strong> Flexbox does not wrap by default. Without this line, it squeezes all the items into one row and ignores the width you asked for.</p>
+  </section>
+
+
+  <!-- ========== 9. FLEX 1 ========== -->
+  <section class="example">
+    <h2>9. Fill the empty space: flex: 1</h2>
+    <pre data-code-from="css-grow"></pre>
+    <pre data-code-from="grow"></pre>
+    <div class="demo" id="grow">
+      <div class="search">
+        <div class="box">Logo</div>
+        <div class="box wide">I take all the space that is left</div>
+        <div class="box">Search</div>
+      </div>
+    </div>
+    <p><code>flex: 1</code> goes on an <strong>item</strong>, not on the container. If you give it to every item, they all become the same width.</p>
+  </section>
+
+
+  <!-- ========== 10. MARGIN AUTO ========== -->
+  <section class="example">
+    <h2>10. Push one item to the end</h2>
+    <pre data-code-from="css-nav"></pre>
+    <pre data-code-from="nav"></pre>
+    <div class="demo" id="nav">
+      <div class="navbar">
+        <div class="box">Home</div>
+        <div class="box">Courses</div>
+        <div class="box login">Log in</div>
+      </div>
+    </div>
+    <p><code>margin-left: auto</code> takes all the free space on the left of the item, which pushes it to the right. Many navigation bars are built this way.</p>
+  </section>
+
+
+  <!-- ========== 11. MORE GOTCHAS ========== -->
+  <section class="example">
+    <h2>11. Three more gotchas</h2>
+
+    <h3>Only direct children become flex items</h3>
+    <pre data-code-from="css-children"></pre>
+    <pre data-code-from="children"></pre>
+    <div class="demo" id="children">
+      <div class="outer">
+        <div>
+          <div class="box">One</div>
+          <div class="box">Two</div>
+          <div class="box">Three</div>
+        </div>
+      </div>
+    </div>
+    <p class="gotcha">The boxes still stack because there is an extra <code>div</code> between them and the flex container. Flexbox sees only one item: that extra div. Put <code>display: flex</code> on the div that is directly around the boxes.</p>
+
+    <h3>Items get squashed</h3>
+    <pre data-code-from="css-squash"></pre>
+    <pre data-code-from="squash"></pre>
+    <div class="demo" id="squash">
+      <div class="comment">
+        <div class="avatar"></div>
+        <p>This square should be 80px wide, but this long comment needs space, so the browser made the square thinner. Flex items are allowed to shrink, even when you give them a width. The longer the text is, the more the square is squashed.</p>
+      </div>
+      <div class="comment">
+        <div class="avatar fixed"></div>
+        <p>This square has flex-shrink: 0, which means "never make me smaller". It keeps its 80px, and the text uses what is left. Use this for profile pictures, icons and logos next to text.</p>
+      </div>
+    </div>
+
+    <h3>A long word breaks out of the box</h3>
+    <pre data-code-from="css-overflow"></pre>
+    <pre data-code-from="overflow"></pre>
+    <div class="demo" id="overflow">
+      <div class="file">
+        <span>File:</span>
+        <span class="name">my_very_long_homework_file_name_final_version_2_really_final.html</span>
+      </div>
+      <div class="file">
+        <span>File:</span>
+        <span class="name fixed">my_very_long_homework_file_name_final_version_2_really_final.html</span>
+      </div>
+    </div>
+    <p class="gotcha">A flex item refuses to become narrower than its longest word. <code>min-width: 0</code> removes that limit, so the text can break onto a new line.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Summary</h2>
+    <table>
+      <tr><th>On the container (parent)</th><th>What it does</th></tr>
+      <tr><td><code>display: flex</code></td><td>Turns on Flexbox</td></tr>
+      <tr><td><code>flex-direction</code></td><td>Row or column</td></tr>
+      <tr><td><code>justify-content</code></td><td>Moves items along the main axis</td></tr>
+      <tr><td><code>align-items</code></td><td>Moves items along the cross axis</td></tr>
+      <tr><td><code>flex-wrap: wrap</code></td><td>Lets items move to a new line</td></tr>
+      <tr><td><code>gap</code></td><td>Space between items</td></tr>
+    </table>
+    <table>
+      <tr><th>On an item (child)</th><th>What it does</th></tr>
+      <tr><td><code>flex: 1</code></td><td>Fills the free space</td></tr>
+      <tr><td><code>margin-left: auto</code></td><td>Pushes the item to the right</td></tr>
+      <tr><td><code>flex-shrink: 0</code></td><td>Stops the item from being squashed</td></tr>
+      <tr><td><code>min-width: 0</code></td><td>Lets an item get smaller than its longest word</td></tr>
+    </table>
+    <p><strong>Something not working?</strong> Right-click the element, choose Inspect, and click the small <code>flex</code> label next to the container. The browser draws the layout for you.</p>
+    <p><a href="2-practice.html">Next: practice what you learned</a></p>
+  </section>
+
+</body>
+</html>
