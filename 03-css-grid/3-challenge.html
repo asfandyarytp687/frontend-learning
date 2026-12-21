@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid: Challenge</title>
+
+  <style>
+    /* CHALLENGE: a travel blog page
+
+       The HTML and the colours are finished. Your job is the layout.
+       - Write CSS only, in the empty rules below each step.
+       - Use Grid, except in step 3.
+       - Save and refresh the browser after each step. */
+
+
+    /* Colours and text. You do not need to change this part. */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.5; color: #17302e; }
+    a { color: inherit; }
+    .site-header, .site-footer { padding: 16px 24px; background: #17504b; color: #fff; }
+    .sidebar { padding: 24px; background: #e3efec; }
+    .content { padding: 24px; }
+    .photo { min-height: 120px; padding: 12px; color: #fff; background: #2f7d76; }
+    .photo:nth-child(even) { background: #b8562f; }
+    .tip { padding: 16px; background: #fbeedd; }
+
+
+    /* STEP 1: Name the areas
+       Give each part of the page a grid-area name:
+       header, sidebar, content and footer. */
+    .site-header {
+
+    }
+    .sidebar {
+
+    }
+    .content {
+
+    }
+    .site-footer {
+
+    }
+
+
+    /* STEP 2: Draw the page
+       - Make .page a grid with 2 columns. The first is 220px. The second takes the rest.
+       - Use grid-template-areas to draw this:
+
+             header    header
+             sidebar   content
+             footer    footer
+
+       - Make the page at least as tall as the screen (min-height: 100vh).
+       - The middle row should take all the free height, so the footer
+         is always at the bottom. Hint: grid-template-rows: auto 1fr auto; */
+    .page {
+
+    }
+
+
+    /* STEP 3: Header links (use Flexbox here)
+       - Put the title on the far left and the links on the far right.
+       - Leave 16px between the links.
+       Hint: you need Flexbox on 2 elements.
+       You can add your lines for the header to the .site-header rule in step 1. */
+    .links {
+
+    }
+
+
+    /* STEP 4: Photo gallery
+       - Make a grid with 3 equal columns and 12px between the photos.
+       - The photo with the class "big" is 2 columns wide AND 2 rows tall. */
+    .gallery {
+
+    }
+    .big {
+
+    }
+
+
+    /* STEP 5: Travel tips
+       - Make a grid that fits as many columns as it can.
+       - Each tip is at least 200px wide and grows to fill the row.
+       - Leave 16px between the tips.
+       - Do not use a media query for this step. */
+    .tips {
+
+    }
+
+
+    /* STEP 6: Phones
+       Write a media query for screens up to 700px wide:
+       - The page has 1 column in this order: header, content, sidebar, footer.
+       - The gallery has 2 columns.
+       Hint: the page has 4 rows now. Which row should be 1fr? */
+
+
+    /* CHECK YOUR WORK
+       [ ] The header and footer go across the whole page.
+       [ ] On a wide window, the big photo fills 4 cells and the gallery has no empty holes.
+       [ ] The number of tip columns changes when you resize the window.
+       [ ] On a narrow window, the sidebar is under the content.
+       [ ] The page has no sideways scroll bar when you make the window 400px wide.
+
+       EXTRA CHALLENGE
+       - Change repeat(auto-fit, ...) to repeat(auto-fill, ...) in step 5 on a very
+         wide window. What is the difference?
+       - Move the sidebar to the right side. Change only the .page rule. */
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="site-header">
+      <strong>Far and Away</strong>
+      <nav class="links">
+        <a href="#photos">Photos</a>
+        <a href="#tips">Tips</a>
+      </nav>
+    </header>
+
+    <aside class="sidebar">
+      <h2>Next trips</h2>
+      <p>Hunza Valley</p>
+      <p>Istanbul</p>
+      <p>Lisbon</p>
+    </aside>
+
+    <main class="content">
+      <h2 id="photos">Photos</h2>
+      <div class="gallery">
+        <div class="photo big">Mountains</div>
+        <div class="photo">Lake</div>
+        <div class="photo">Market</div>
+        <div class="photo">Bridge</div>
+        <div class="photo">Old town</div>
+        <div class="photo">Beach</div>
+      </div>
+
+      <h2 id="tips">Travel tips</h2>
+      <div class="tips">
+        <div class="tip">Pack light. You will carry it all day.</div>
+        <div class="tip">Learn how to say "thank you" in the local language.</div>
+        <div class="tip">Keep a copy of your passport.</div>
+      </div>
+    </main>
+
+    <footer class="site-footer">Made with CSS Grid</footer>
+
+  </div>
+
+</body>
+</html>

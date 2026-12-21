@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid: Learn</title>
+  <link rel="stylesheet" href="../shared/lesson.css">
+  <script src="../shared/lesson.js" defer></script>
+
+  <!-- The CSS for each example is in its own style block, in the same order as the page. -->
+
+  <style id="css-first-grid">
+    .first-grid {
+      display: grid;
+      grid-template-columns: 200px 100px 200px;
+    }
+  </style>
+
+  <style id="css-fr">
+    .fr-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 12px;
+    }
+  </style>
+
+  <style id="css-sidebar">
+    .sidebar-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 12px;
+    }
+  </style>
+
+  <style id="css-repeat">
+    .repeat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 8px; /* 24px between rows, 8px between columns */
+    }
+  </style>
+
+  <style id="css-rows">
+    .rows-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 100px 50px;
+      gap: 12px;
+    }
+  </style>
+
+  <style id="css-auto-rows">
+    .auto-rows-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 80px;
+      gap: 12px;
+    }
+  </style>
+
+  <style id="css-span">
+    .span-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .full-width {
+      grid-column: 1 / 4;
+    }
+    .two-wide {
+      grid-column: span 2;
+    }
+  </style>
+
+  <style id="css-areas">
+    .page {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      grid-template-areas:
+        "header  header"
+        "sidebar main"
+        "footer  footer";
+      gap: 12px;
+    }
+    .page-header  { grid-area: header; }
+    .page-sidebar { grid-area: sidebar; }
+    .page-main    { grid-area: main; }
+    .page-footer  { grid-area: footer; }
+  </style>
+
+  <style id="css-responsive">
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+  </style>
+
+  <style id="css-place">
+    .place-grid {
+      display: grid;
+      place-items: center;
+      height: 160px;
+      background: #dfe8f1;
+    }
+  </style>
+
+  <style id="css-percent">
+    .percent-grid {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      gap: 30px;
+      width: 300px;
+      margin-bottom: 16px;
+      background: #ffd97a;
+    }
+    .percent-grid.fixed {
+      grid-template-columns: 1fr 1fr;
+    }
+  </style>
+
+  <style id="css-long-word">
+    .long-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 400px;
+      margin-bottom: 16px;
+    }
+    .long-grid.fixed {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../index.html">All modules</a>
+    <a href="1-learn.html" aria-current="page">1. Learn</a>
+    <a href="2-practice.html">2. Practice</a>
+    <a href="3-challenge.html">3. Challenge</a>
+  </nav>
+
+  <h1>CSS Grid</h1>
+  <p>Flexbox places items in one direction: a row or a column. Grid works with rows <strong>and</strong> columns at the same time, like a table you can draw yourself. It is great for whole pages, photo galleries and cards.</p>
+
+
+  <!-- ========== 1. FIRST GRID ========== -->
+  <section class="example">
+    <h2>1. Your first grid</h2>
+    <pre data-code-from="css-first-grid"></pre>
+    <pre data-code-from="first-grid"></pre>
+    <div class="demo" id="first-grid">
+      <div class="first-grid">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+      </div>
+    </div>
+    <ul>
+      <li><code>display: grid</code> goes on the parent, just like Flexbox.</li>
+      <li><code>grid-template-columns</code> has one value for each column. Three values make three columns.</li>
+      <li>The items fill the grid from left to right. When a row is full, a new row starts.</li>
+    </ul>
+    <p class="gotcha"><strong>Gotcha:</strong> <code>display: grid</code> alone looks like it does nothing. With no columns set, you get one column, so the boxes still stack.</p>
+  </section>
+
+
+  <!-- ========== 2. FR ========== -->
+  <section class="example">
+    <h2>2. The fr unit</h2>
+    <p><code>fr</code> means a <strong>fraction</strong>, or share, of the free space.</p>
+    <pre data-code-from="css-fr"></pre>
+    <div class="demo">
+      <div class="fr-grid">
+        <div class="box">1fr</div>
+        <div class="box">2fr</div>
+        <div class="box">1fr</div>
+      </div>
+    </div>
+    <p>There are 1 + 2 + 1 = 4 shares. The middle column gets 2 of them, so it is twice as wide as the others.</p>
+    <p>You can mix <code>fr</code> with fixed sizes. Here the first column is always 160px and the second takes the rest:</p>
+    <pre data-code-from="css-sidebar"></pre>
+    <div class="demo">
+      <div class="sidebar-grid">
+        <div class="box">160px</div>
+        <div class="box">1fr</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== 3. REPEAT AND GAP ========== -->
+  <section class="example">
+    <h2>3. repeat() and gap</h2>
+    <pre data-code-from="css-repeat"></pre>
+    <div class="demo">
+      <div class="repeat-grid">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+        <div class="box">7</div>
+        <div class="box">8</div>
+      </div>
+    </div>
+    <ul>
+      <li><code>repeat(4, 1fr)</code> is a short way to write <code>1fr 1fr 1fr 1fr</code>.</li>
+      <li><code>gap</code> with one value sets all the spaces. With two values, the first is between rows and the second is between columns.</li>
+    </ul>
+  </section>
+
+
+  <!-- ========== 4. PLAYGROUND ========== -->
+  <section class="example">
+    <h2>4. Try it yourself</h2>
+    <p>Change the values and watch the grid. Try to guess the result before you choose.</p>
+    <div class="controls">
+      <label>grid-template-columns
+        <select data-target="playground" data-prop="grid-template-columns">
+          <option>1fr 1fr 1fr</option>
+          <option>1fr 2fr</option>
+          <option>100px 1fr 100px</option>
+          <option>repeat(6, 1fr)</option>
+          <option>auto auto auto</option>
+          <option>none</option>
+        </select>
+      </label>
+      <label>gap
+        <select data-target="playground" data-prop="gap">
+          <option>12px</option>
+          <option>0px</option>
+          <option>40px</option>
+          <option>40px 5px</option>
+        </select>
+      </label>
+      <label>justify-items
+        <select data-target="playground" data-prop="justify-items">
+          <option>stretch</option>
+          <option>start</option>
+          <option>center</option>
+          <option>end</option>
+        </select>
+      </label>
+    </div>
+    <pre id="playground-code"></pre>
+    <div class="demo" id="playground" style="display: grid;">
+      <div class="box">1</div>
+      <div class="box">2</div>
+      <div class="box">3</div>
+      <div class="box">4</div>
+      <div class="box">5</div>
+      <div class="box">6</div>
+    </div>
+  </section>
+
+
+  <!-- ========== 5. ROWS ========== -->
+  <section class="example">
+    <h2>5. Setting the row height</h2>
+    <pre data-code-from="css-rows"></pre>
+    <div class="demo">
+      <div class="rows-grid">
+        <div class="box">100px tall</div>
+        <div class="box">100px tall</div>
+        <div class="box">50px tall</div>
+        <div class="box">50px tall</div>
+        <div class="box">Row 3 has no height set</div>
+        <div class="box">Row 3 has no height set</div>
+      </div>
+    </div>
+    <p><code>grid-template-rows</code> sets only the rows you list. The grid adds more rows when it needs them, and those are as tall as their content.</p>
+    <p>If you do not know how many rows there will be, use <code>grid-auto-rows</code>. It works for every row you did not list:</p>
+    <pre data-code-from="css-auto-rows"></pre>
+    <div class="demo">
+      <div class="auto-rows-grid">
+        <div class="box">80px tall</div>
+        <div class="box">80px tall</div>
+        <div class="box">80px tall</div>
+      </div>
+    </div>
+    <p>Most of the time you do not need to set rows at all. Let the content decide.</p>
+  </section>
+
+
+  <!-- ========== 6. SPANNING ========== -->
+  <section class="example">
+    <h2>6. Making an item wider</h2>
+    <pre data-code-from="css-span"></pre>
+    <pre data-code-from="span"></pre>
+    <div class="demo" id="span">
+      <div class="span-grid">
+        <div class="box full-width">Full width: line 1 to line 4</div>
+        <div class="box two-wide">Two columns wide</div>
+        <div class="box">Normal</div>
+      </div>
+    </div>
+    <p>There are two ways to do it:</p>
+    <ul>
+      <li><code>grid-column: span 2</code> means "be 2 columns wide, wherever you are".</li>
+      <li><code>grid-column: 1 / 4</code> means "start at line 1 and stop at line 4".</li>
+    </ul>
+    <p class="gotcha"><strong>Gotcha:</strong> the numbers count the <strong>lines</strong>, not the columns. Three columns have four lines, just as a fence with 3 panels has 4 posts. So the full width of 3 columns is <code>1 / 4</code>, not <code>1 / 3</code>.</p>
+    <pre>line 1      line 2      line 3      line 4
+  |  column 1  |  column 2  |  column 3  |</pre>
+    <p>If you do not want to count, use <code>1 / -1</code>. It always means "from the first line to the last line".</p>
+    <p>The same idea works for height: <code>grid-row: span 2</code> makes an item 2 rows tall.</p>
+  </section>
+
+
+  <!-- ========== 7. AREAS ========== -->
+  <section class="example">
+    <h2>7. Draw your page with names</h2>
+    <p>With <code>grid-template-areas</code> you can draw the layout as text, and it looks like the real page.</p>
+    <pre data-code-from="css-areas"></pre>
+    <pre data-code-from="areas"></pre>
+    <div class="demo" id="areas">
+      <div class="page">
+        <div class="box page-header">Header</div>
+        <div class="box page-sidebar">Sidebar</div>
+        <div class="box page-main">Main content</div>
+        <div class="box page-footer">Footer</div>
+      </div>
+    </div>
+    <ol>
+      <li>Give each child a name with <code>grid-area</code>.</li>
+      <li>Draw the rows on the parent. Each pair of quotes is one row, and each word is one column.</li>
+      <li>Repeat a name to make that area wider. Use a dot <code>.</code> for an empty space.</li>
+    </ol>
+    <p class="gotcha"><strong>Gotcha:</strong> every row needs the same number of words, and every area must be a rectangle. If not, the browser ignores the whole drawing. Also, use quotes in the drawing but <strong>not</strong> in <code>grid-area: header</code>.</p>
+  </section>
+
+
+  <!-- ========== 8. RESPONSIVE ========== -->
+  <section class="example">
+    <h2>8. Cards that fit any screen</h2>
+    <pre data-code-from="css-responsive"></pre>
+    <div class="demo">
+      <div class="cards">
+        <div class="box">Card 1</div>
+        <div class="box">Card 2</div>
+        <div class="box">Card 3</div>
+        <div class="box">Card 4</div>
+        <div class="box">Card 5</div>
+        <div class="box">Card 6</div>
+      </div>
+    </div>
+    <p>Make the browser window narrower. The number of columns changes by itself. Read the line in small parts:</p>
+    <ul>
+      <li><code>minmax(180px, 1fr)</code>: each column is at least 180px, and can grow to share the free space.</li>
+      <li><code>auto-fit</code>: make as many columns as will fit.</li>
+      <li><code>repeat(...)</code>: do this again and again.</li>
+    </ul>
+    <p>For bigger changes, use a media query. This turns the page from section 7 into one column on phones:</p>
+    <pre>@media (max-width: 600px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar"
+      "footer";
+  }
+}</pre>
+    <p class="gotcha"><strong>Gotcha:</strong> <code>repeat(4, 1fr)</code> always makes 4 columns, even on a tiny phone. Use <code>auto-fit</code> or a media query so the cards do not become too thin.</p>
+  </section>
+
+
+  <!-- ========== 9. PLACE ITEMS ========== -->
+  <section class="example">
+    <h2>9. The shortest way to center</h2>
+    <pre data-code-from="css-place"></pre>
+    <div class="demo">
+      <div class="place-grid">
+        <div class="box">I am in the middle</div>
+      </div>
+    </div>
+    <p>In Grid, <code>justify-items</code> moves items left and right inside their cells, and <code>align-items</code> moves them up and down. <code>place-items: center</code> does both.</p>
+  </section>
+
+
+  <!-- ========== 10. MORE GOTCHAS ========== -->
+  <section class="example">
+    <h2>10. Two more gotchas</h2>
+
+    <h3>Percentages and gap do not fit together</h3>
+    <pre data-code-from="css-percent"></pre>
+    <pre data-code-from="percent"></pre>
+    <div class="demo" id="percent">
+      <div class="percent-grid">
+        <div class="box">50%</div>
+        <div class="box">50%</div>
+      </div>
+      <div class="percent-grid fixed">
+        <div class="box">1fr</div>
+        <div class="box">1fr</div>
+      </div>
+    </div>
+    <p class="gotcha">The yellow area is the real width of the grid. 50% + 50% is already 100%, and then the 30px gap is added, so the second box sticks out. <code>fr</code> takes the gap away first and shares what is left.</p>
+
+    <h3>1fr columns are not always equal</h3>
+    <pre data-code-from="css-long-word"></pre>
+    <pre data-code-from="long-word"></pre>
+    <div class="demo" id="long-word">
+      <div class="long-grid">
+        <div class="box">my_very_long_file_name_for_homework.html</div>
+        <div class="box">Short</div>
+      </div>
+      <div class="long-grid fixed">
+        <div class="box">my_very_long_file_name_for_homework.html</div>
+        <div class="box">Short</div>
+      </div>
+    </div>
+    <p class="gotcha">A <code>1fr</code> column will not become narrower than its longest word or its widest image. <code>minmax(0, 1fr)</code> removes that limit, so the columns are really equal.</p>
+  </section>
+
+
+  <!-- ========== 11. FLEXBOX OR GRID ========== -->
+  <section class="example">
+    <h2>11. Flexbox or Grid?</h2>
+    <table>
+      <tr><th>Use Flexbox when</th><th>Use Grid when</th></tr>
+      <tr><td>Items go in <strong>one</strong> direction</td><td>You need rows <strong>and</strong> columns</td></tr>
+      <tr><td>The size of the content decides the layout</td><td>You decide the layout first, then put content in it</td></tr>
+      <tr><td>Navigation bars, groups of buttons, an icon next to text</td><td>Whole pages, photo galleries, sets of cards</td></tr>
+    </table>
+    <p>You can use both on one page. It is common to build the page with Grid and the navigation bar inside it with Flexbox.</p>
+    <p><strong>Something not working?</strong> Right-click the element, choose Inspect, and click the small <code>grid</code> label next to the container. The browser draws the lines and their numbers.</p>
+    <p><a href="2-practice.html">Next: practice what you learned</a></p>
+  </section>
+
+</body>
+</html>

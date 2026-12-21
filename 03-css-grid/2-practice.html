@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid: Practice</title>
+  <link rel="stylesheet" href="../shared/lesson.css">
+
+  <style>
+    /* HOW IT WORKS
+       - Replace every ____ with the right code.
+       - Where you see TODO, write the missing lines.
+       - Change only the CSS in this style block. The HTML is already correct.
+       - Save and refresh the browser to check. */
+
+
+    /* ===== EXERCISE 1: Three equal columns ===== */
+    .three {
+      display: ____;
+      grid-template-columns: ____ ____ ____;
+      gap: 12px;
+    }
+
+
+    /* ===== EXERCISE 2: Sidebar and content ===== */
+    .with-sidebar {
+      display: grid;
+      /* TODO: add 1 line. The first column is 150px. The second takes the rest. */
+
+      gap: 12px;
+    }
+
+
+    /* ===== EXERCISE 3: A calendar week ===== */
+    .week {
+      display: grid;
+      grid-template-columns: repeat(____, ____); /* 7 equal columns */
+      ____: 4px; /* the space between the days */
+    }
+
+
+    /* ===== EXERCISE 4: Wide items ===== */
+    .news {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .news .headline {
+      grid-column: 1 / ____; /* all 4 columns. Count the lines, not the columns! */
+    }
+    .news .story {
+      /* TODO: add 1 line so each story is 2 columns wide */
+
+    }
+
+
+    /* ===== EXERCISE 5: Draw the page ===== */
+    .blog {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+      /* TODO: finish the drawing.
+         Row 2: "posts" on the left, "about" on the right.
+         Row 3: "bottom" across both columns. */
+      grid-template-areas:
+        "top   top"
+        "____  ____"
+        "____  ____";
+    }
+    .blog-top    { grid-area: top; }
+    .blog-posts  { grid-area: posts; }
+    .blog-about  { grid-area: ____; }
+    .blog-bottom { ____: bottom; }
+
+
+    /* ===== EXERCISE 6: Cards that fit any screen ===== */
+    .shop {
+      display: grid;
+      grid-template-columns: repeat(____, minmax(____, 1fr)); /* at least 200px each */
+      gap: 12px;
+    }
+
+
+    /* ===== EXERCISE 7: Find the bugs =====
+       The two boxes should be equal and stay inside the yellow area.
+       They should also be 80px tall. This rule has 2 mistakes. */
+    .bugs {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      grid-auto-columns: 80px;
+      gap: 40px;
+      background: #ffd97a;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="steps">
+    <a href="../index.html">All modules</a>
+    <a href="1-learn.html">1. Learn</a>
+    <a href="2-practice.html" aria-current="page">2. Practice</a>
+    <a href="3-challenge.html">3. Challenge</a>
+  </nav>
+
+  <h1>CSS Grid: Practice</h1>
+  <p>Open this file in your code editor. The CSS at the top is almost finished, but some parts are missing. Fill in the <code>____</code> blanks and the <code>TODO</code> comments, then save and refresh.</p>
+
+
+  <section class="example">
+    <h2>Exercise 1: Three equal columns</h2>
+    <div class="demo">
+      <div class="three">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+        <div class="box">4</div>
+        <div class="box">5</div>
+        <div class="box">6</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> there are 2 rows of 3 boxes, and all the boxes are the same width.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 2: Sidebar and content</h2>
+    <div class="demo">
+      <div class="with-sidebar">
+        <div class="box">Sidebar</div>
+        <div class="box">Content</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the sidebar stays 150px wide when you resize the window, and only the content changes.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 3: A calendar week</h2>
+    <div class="demo">
+      <div class="week">
+        <div class="box">Mon</div>
+        <div class="box">Tue</div>
+        <div class="box">Wed</div>
+        <div class="box">Thu</div>
+        <div class="box">Fri</div>
+        <div class="box">Sat</div>
+        <div class="box">Sun</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> all 7 days are in one row with a small space between them.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 4: Wide items</h2>
+    <div class="demo">
+      <div class="news">
+        <div class="box headline">Big headline</div>
+        <div class="box story">Story 1</div>
+        <div class="box story">Story 2</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the headline fills the whole top row, and the two stories share the row below equally.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 5: Draw the page</h2>
+    <div class="demo">
+      <div class="blog">
+        <div class="box blog-top">Top</div>
+        <div class="box blog-posts">Posts</div>
+        <div class="box blog-about">About</div>
+        <div class="box blog-bottom">Bottom</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> Top and Bottom are full width, with Posts on the left and About on the right between them.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 6: Cards that fit any screen</h2>
+    <div class="demo">
+      <div class="shop">
+        <div class="box">Shoes</div>
+        <div class="box">Shirt</div>
+        <div class="box">Hat</div>
+        <div class="box">Socks</div>
+        <div class="box">Jacket</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> the number of columns changes as you resize the window, and each card is at least 200px wide.</p>
+  </section>
+
+
+  <section class="example">
+    <h2>Exercise 7: Find the bugs</h2>
+    <div class="demo">
+      <div class="bugs">
+        <div class="box">Left</div>
+        <div class="box">Right</div>
+      </div>
+    </div>
+    <p class="done"><strong>Done when:</strong> both boxes are inside the yellow area, the same width, and 80px tall.</p>
+  </section>
+
+  <p><a href="3-challenge.html">Next: build a page on your own</a></p>
+
+</body>
+</html>
